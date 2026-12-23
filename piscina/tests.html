@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test calcoli piscina</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:16px;color-scheme:light dark}li{margin:4px 0}.ko{font-weight:700;color:#d03b3b}</style>
+</head><body><h1 id="t"></h1><ul id="l"></ul>
+<script src="calc.js"></script><script src="tests.js"></script>
+<script>
+const ko = ESITI.filter(e => !e.ok).length;
+t.textContent = `${ESITI.length - ko}/${ESITI.length} test superati`;
+for (const e of ESITI) {
+  const li = document.createElement('li');
+  li.className = e.ok ? '' : 'ko';
+  li.textContent = (e.ok ? '✓ ' : '✗ ') + e.nome + (e.ok ? '' : ` (atteso ${e.atteso}, avuto ${e.avuto})`);
+  l.append(li);
+}
+</script></body></html>

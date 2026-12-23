@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dosi piscina</title>
+<meta name="description" content="Calcola le dosi dei prodotti per la piscina al sale.">
+<meta name="theme-color" content="#0a5c72">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone/icona-192.png">
+<link rel="apple-touch-icon" href="icone/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Dosi piscina">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 id="titolo">Dosi piscina</h1></header>
+
+<main>
+  <section id="vista-calcola">
+    <form id="form-calcolo" novalidate autocomplete="off">
+      <p class="aiuto">Inserisci solo i valori che hai misurato.</p>
+      <div class="campi" id="campi-calcolo"></div>
+      <div class="riga-bottoni">
+        <button class="primario" type="submit">Calcola le dosi</button>
+        <button type="button" id="svuota">Svuota</button>
+      </div>
+    </form>
+    <div id="risultati" tabindex="-1" aria-live="polite"></div>
+  </section>
+
+  <section id="vista-storico" hidden>
+    <div id="blocco-grafico">
+      <div class="campo">
+        <label for="scelta-grafico">Andamento di</label>
+        <select id="scelta-grafico"></select>
+      </div>
+      <div id="grafico"></div>
+    </div>
+    <div class="riga-bottoni"><button class="primario" id="nuova">Aggiungi una misura</button></div>
+    <div id="lista"></div>
+  </section>
+
+  <section id="vista-procedure" hidden>
+    <p class="aiuto">Le procedure già presenti sono bozze: adattale al tuo impianto e ai manuali di pompa e cella.</p>
+    <div class="riga-bottoni"><button class="primario" id="nuova-procedura">Aggiungi una procedura</button></div>
+    <div id="lista-procedure"></div>
+  </section>
+
+  <section id="vista-impostazioni" hidden>
+    <form id="form-parametri" novalidate autocomplete="off">
+      <h2>Parametri</h2>
+      <div id="campi-parametri"></div>
+      <p class="errore" id="errore-parametri" role="alert"></p>
+      <div class="riga-bottoni">
+        <button class="primario" type="submit">Salva parametri</button>
+        <button type="button" id="ripristina">Valori iniziali</button>
+      </div>
+    </form>
+    <h2>Copia dei dati</h2>
+    <p class="aiuto">Storico e procedure sono salvati solo su questo dispositivo. Esportali ogni tanto: se cancelli i dati del browser vanno persi.</p>
+    <div class="riga-bottoni">
+      <button id="esporta">Esporta JSON</button>
+      <button id="importa">Importa JSON</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <h2>Installa sul telefono</h2>
+    <p class="aiuto">iPhone: in Safari tocca Condividi, poi «Aggiungi alla schermata Home». Android: dal menu di Chrome scegli «Installa app».</p>
+    <div class="riga-bottoni"><button id="installa" hidden>Installa app</button></div>
+  </section>
+</main>
+
+<nav aria-label="Sezioni">
+  <button data-vista="calcola" aria-current="page">Calcola</button>
+  <button data-vista="storico">Storico</button>
+  <button data-vista="procedure">Procedure</button>
+  <button data-vista="impostazioni">Impostazioni</button>
+</nav>
+
+<dialog id="dlg-misura" aria-labelledby="titolo-misura">
+  <form id="form-misura" novalidate autocomplete="off">
+    <h2 id="titolo-misura"></h2>
+    <div class="campo largo"><label for="m-data">Data e ora</label><input id="m-data" type="datetime-local"><p class="errore" id="m-data-err"></p></div>
+    <h3>Misure</h3>
+    <div class="campi" id="campi-misura"></div>
+    <h3>Prodotti aggiunti davvero</h3>
+    <div class="campi" id="campi-prodotti"></div>
+    <div class="campo largo"><label for="m-note">Note</label><textarea id="m-note" rows="3" maxlength="2000"></textarea></div>
+    <p class="errore" id="errore-misura" role="alert"></p>
+    <div class="riga-bottoni fissi">
+      <button class="primario" type="submit">Salva</button>
+      <button type="button" id="annulla-misura">Annulla</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-procedura" aria-labelledby="titolo-procedura">
+  <form id="form-procedura" novalidate autocomplete="off">
+    <h2 id="titolo-procedura"></h2>
+    <div class="campo largo"><label for="q-titolo">Titolo</label><input id="q-titolo" maxlength="120"></div>
+    <div class="campo largo"><label for="q-categoria">Categoria</label><select id="q-categoria"></select></div>
+    <div class="campo largo"><label for="q-passi">Passi, uno per riga</label><textarea id="q-passi" rows="12"></textarea></div>
+    <p class="errore" id="errore-procedura" role="alert"></p>
+    <div class="riga-bottoni fissi">
+      <button class="primario" type="submit">Salva</button>
+      <button type="button" id="annulla-procedura">Annulla</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-chiedi" aria-labelledby="chiedi-testo">
+  <p id="chiedi-testo"></p>
+  <div class="riga-bottoni" id="chiedi-bottoni"></div>
+</dialog>
+
+<div id="avviso" role="status"></div>
+<script src="calc.js"></script>
+<script src="procedure.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

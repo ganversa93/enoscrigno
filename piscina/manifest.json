@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Dosi piscina",
+  "short_name": "Dosi piscina",
+  "description": "Calcola le dosi dei prodotti per la piscina al sale.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef5f6",
+  "theme_color": "#0a5c72",
+  "icons": [
+    { "src": "icone/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone/maschera-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

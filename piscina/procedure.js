@@ -1,0 +1,57 @@
+// Bozze iniziali, copiate nel dispositivo al primo avvio: poi si modificano dall'app.
+const PROCEDURE_BASE = [
+  { id: 'base-apertura', categoria: 'Apertura', titolo: 'Apertura di stagione', passi: [
+    'Togli l’acqua e lo sporco dal telo, poi rimuovilo, puliscilo e fallo asciugare.',
+    'Rimonta scaletta, bocchette e accessori tolti in autunno.',
+    'Controlla pompa, filtro, guarnizioni e cella: niente crepe o perdite.',
+    'Riporta l’acqua al livello normale.',
+    'Con la cella spenta, avvia la filtrazione e controlla che non ci siano perdite.',
+    'Pulisci fondo e pareti, poi lava il filtro.',
+    'Fai circolare l’acqua e misura tutti i valori.',
+    'Correggi un valore alla volta con il calcolatore, partendo dall’alcalinità.',
+    'Accendi la cella quando sale e temperatura dell’acqua rientrano nei limiti del suo manuale.',
+    'Fai il bagno solo quando acqua, pH e cloro libero sono a posto.'] },
+  { id: 'base-chiusura', categoria: 'Chiusura', titolo: 'Chiusura invernale', passi: [
+    'Pulisci fondo, pareti e skimmer.',
+    'Misura i valori e riportali nei limiti con il calcolatore.',
+    'Aggiungi l’eventuale prodotto svernante seguendo l’etichetta.',
+    'Fai circolare l’acqua per distribuire il prodotto.',
+    'Lava il filtro.',
+    'Spegni la cella e togli corrente all’impianto.',
+    'Abbassa il livello dell’acqua come indicato dal costruttore della piscina.',
+    'Svuota pompa, filtro e tubi dove può gelare.',
+    'Smonta la cella, controllala e conservala come indicato nel manuale.',
+    'Metti il telo e controlla che sia ben fissato.'] },
+  { id: 'base-sale', categoria: 'Sale', titolo: 'Aggiunta del sale', passi: [
+    'Misura il sale e calcola la dose.',
+    'Spegni la cella e lascia accesa la pompa.',
+    'Nessuno in vasca.',
+    'Versa la prima dose un po’ alla volta lungo il bordo, non nello skimmer.',
+    'Spazzola il fondo finché il sale è sciolto.',
+    'Fai circolare l’acqua, poi rimisura.',
+    'Se serve, aggiungi il resto; riaccendi la cella quando il sale è sciolto e nei limiti.',
+    'Segna nello storico quanto ne hai aggiunto.'] },
+  { id: 'base-cloro', categoria: 'Cloro', titolo: 'Cloro basso o combinato alto', passi: [
+    'Misura cloro libero e cloro totale.',
+    'Se il totale è minore del libero, ripeti il test.',
+    'Controlla pH, sale e acido cianurico.',
+    'Cloro libero basso: aumenta le ore di funzionamento o usa BOOST.',
+    'Totale meno libero oltre 0,5: usa BOOST.',
+    'Se il cloro resta basso, controlla e pulisci la cella seguendo il manuale.',
+    'Rimisura prima del bagno: oltre 5 di cloro libero non si entra.'] },
+  { id: 'base-settimana', categoria: 'Manutenzione', titolo: 'Controllo settimanale', passi: [
+    'Togli foglie e insetti, svuota il cestello dello skimmer.',
+    'Controlla il livello dell’acqua.',
+    'Pulisci fondo e linea dell’acqua.',
+    'Controlla la pressione del filtro e lavalo se serve.',
+    'Misura pH e cloro libero, correggi se serve.',
+    'Salva le misure nello storico.'] },
+  { id: 'base-acqua', categoria: 'Manutenzione', titolo: 'Cambio parziale dell’acqua', passi: [
+    'Calcola quanta acqua cambiare: al massimo il 20% del volume per volta.',
+    'Spegni pompa e cella.',
+    'Togli l’acqua, scaricandola dove è consentito: è salata e può danneggiare le piante.',
+    'Riempi fino al livello normale.',
+    'Riaccendi la pompa e fai circolare l’acqua.',
+    'Rimisura tutti i valori prima di aggiungere prodotti.',
+    'Riaccendi la cella quando il sale è nei limiti.'] }
+];
